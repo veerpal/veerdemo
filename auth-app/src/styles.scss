@@ -1,0 +1,17 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #eef2ff;
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}

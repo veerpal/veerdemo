@@ -1,0 +1,56 @@
+<section class="auth-card">
+  <header>
+    <h1>Welcome back</h1>
+    <p>Enter your credentials to access your account.</p>
+  </header>
+
+  <div class="alert info" *ngIf="infoMessage">
+    {{ infoMessage }}
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+    <label>
+      <span>Email</span>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        [class.invalid]="email?.invalid && (email?.dirty || email?.touched)"
+      />
+      <small *ngIf="email?.errors && (email?.dirty || email?.touched)">
+        <ng-container *ngIf="email?.errors?.['required']">Email is required.</ng-container>
+        <ng-container *ngIf="email?.errors?.['email']">Please enter a valid email.</ng-container>
+      </small>
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        [class.invalid]="password?.invalid && (password?.dirty || password?.touched)"
+      />
+      <small *ngIf="password?.errors && (password?.dirty || password?.touched)">
+        <ng-container *ngIf="password?.errors?.['required']">Password is required.</ng-container>
+        <ng-container *ngIf="password?.errors?.['minlength']">
+          Password must be at least {{ password?.errors?.['minlength'].requiredLength }} characters.
+        </ng-container>
+      </small>
+    </label>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+
+  <footer>
+    <span>New here?</span>
+    <a routerLink="/register">Create an account</a>
+  </footer>
+</section>
