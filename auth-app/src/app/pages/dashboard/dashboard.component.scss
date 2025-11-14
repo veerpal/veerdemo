@@ -1,0 +1,60 @@
+.dashboard-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.75rem;
+  max-width: 640px;
+  margin: 0 auto;
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.15);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
+h1 {
+  margin: 0.25rem 0;
+  font-size: 2.25rem;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0;
+  color: #475467;
+  font-size: 1rem;
+}
+
+.actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(120deg, #10b981, #14b8a6);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .dashboard-card {
+    padding: 2rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+}

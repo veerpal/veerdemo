@@ -1,0 +1,91 @@
+<section class="auth-card">
+  <header>
+    <h1>Create your account</h1>
+    <p>Fill in the form below to get started.</p>
+  </header>
+
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+    <label>
+      <span>Full name</span>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Jane Doe"
+        [class.invalid]="name?.invalid && (name?.dirty || name?.touched)"
+      />
+      <small *ngIf="name?.errors && (name?.dirty || name?.touched)">
+        <ng-container *ngIf="name?.errors?.['required']">Name is required.</ng-container>
+        <ng-container *ngIf="name?.errors?.['minlength']">
+          Name must be at least {{ name?.errors?.['minlength'].requiredLength }} characters.
+        </ng-container>
+      </small>
+    </label>
+
+    <label>
+      <span>Email</span>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+        [class.invalid]="email?.invalid && (email?.dirty || email?.touched)"
+      />
+      <small *ngIf="email?.errors && (email?.dirty || email?.touched)">
+        <ng-container *ngIf="email?.errors?.['required']">Email is required.</ng-container>
+        <ng-container *ngIf="email?.errors?.['email']">Please enter a valid email.</ng-container>
+      </small>
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Create a password"
+        autocomplete="new-password"
+        [class.invalid]="password?.invalid && (password?.dirty || password?.touched)"
+      />
+      <small *ngIf="password?.errors && (password?.dirty || password?.touched)">
+        <ng-container *ngIf="password?.errors?.['required']">Password is required.</ng-container>
+        <ng-container *ngIf="password?.errors?.['minlength']">
+          Password must be at least {{ password?.errors?.['minlength'].requiredLength }} characters.
+        </ng-container>
+      </small>
+    </label>
+
+    <label>
+      <span>Confirm password</span>
+      <input
+        type="password"
+        formControlName="confirmPassword"
+        placeholder="Repeat your password"
+        autocomplete="new-password"
+        [class.invalid]="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)"
+      />
+      <small *ngIf="confirmPassword?.errors && (confirmPassword?.dirty || confirmPassword?.touched)">
+        <ng-container *ngIf="confirmPassword?.errors?.['required']">
+          Confirmation is required.
+        </ng-container>
+        <ng-container *ngIf="confirmPassword?.errors?.['mismatch']">
+          Passwords must match.
+        </ng-container>
+      </small>
+    </label>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Creating account…' : 'Create account' }}
+    </button>
+  </form>
+
+  <footer>
+    <span>Already have an account?</span>
+    <a routerLink="/login">Sign in</a>
+  </footer>
+</section>

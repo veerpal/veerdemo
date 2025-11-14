@@ -1,0 +1,20 @@
+<div class="app-shell">
+  <header class="app-header" role="banner">
+    <a class="logo" routerLink="/">AuthFlow</a>
+    <nav>
+      <ng-container *ngIf="user$ | async as user; else loggedOutLinks">
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <span class="welcome">Hi, {{ user.name }}</span>
+        <button type="button" (click)="logout()">Log out</button>
+      </ng-container>
+      <ng-template #loggedOutLinks>
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+        <a routerLink="/register" routerLinkActive="active">Register</a>
+      </ng-template>
+    </nav>
+  </header>
+
+  <main class="app-main" role="main">
+    <router-outlet></router-outlet>
+  </main>
+</div>
